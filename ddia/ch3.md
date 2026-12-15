@@ -41,3 +41,23 @@
 How to choose between normalization and denormalization?
 * Depends on cost of reads/writes, how frequent data is updated
 * Might depend on the user (very popular users are treated differently)
+
+### Many-to-One and Many-to-Many Relationships
+* One-to-many/few relationship example: 1 resume has many job titles
+* Many-to-one relationship example: region/city
+    * Many people live in a region/city, but it is assumed that most people live in at most one region/city at a single point in time
+* Many-to-many relationship example: companies and organizations
+    * Many people work at various companies and organizations, each company/org has many employees
+
+
+### Stars and Snowflakes: Schemas for Analytics
+* Data warehouses are usually relational
+* Different conventions for schemas used in data warehouses, depending on the business analyst needs
+    * Example schemas: star schema, snowflake schema, dimensioanl modeling, one big table (OBT)
+* **Star Schema**: have a main *fact table* of events, each row has references to foreign keys to *dimension tables* that provide additional details of an atrtribute in the fact table
+    * Queries require multiple joins across multiple dimension tables
+    * Sometimes dates are stored in dimension tables to indicate special days like holidays
+    * The fact table is in the middle, with connections from the fact table to dimension tables, like a "star"
+* **Snowflake Schema**: similar to Star Schema but the dimension tables can have even more sub-dimension tables
+
+Fact tables and dimension tables in data warehouses can be very wide - can have over several hundred columns in the table.
