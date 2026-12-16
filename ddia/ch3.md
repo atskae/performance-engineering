@@ -103,3 +103,88 @@ Different languages/APIs exist to query data from document vs. relational models
 * Document and relational databases started to support features that used to be more exclusive to that model
     * ex. document databases like MongoDB started to add join support
     * ex. relational databases can store JSON and reference nested fields in JSON
+
+## Graph-Like Data Models
+Document models can be used to represent one-to-many relationships in data
+* Many-to-many may best be handled by relational models
+    * But if this many-to-many relationship becomes *too complex*, might be better to use a **graph** representation with nodes and edges
+
+Examples of graph represenations of data:
+* Social networks: people are nodes, relationships are edges
+* Web: websites are nodes, links to other websites are edges
+* Roads and rail networks: train stations are nodes, transit connections are edges
+
+Can apply search algorithms on these graph data structures: shortest path, PageRank
+
+Different ways to represent graphs
+* *Adjancency list*
+* *Adjacency matrix*
+
+Graphs don't only have to hold *homogenous* data - nodes and edges of the same graph can represent different things
+* Ex) The same social network graph's nodes can represent people, locations, comments by users
+
+Graph models for storing data:
+* *Property graph* mode, implemented by Neo4j, Memgraph, KuzúDB, etc.
+* *Triple store* model: Datomic, AllegroGraph, etc.
+
+Query languages for graph data: Cypher, SPARQL, Datalog, GraphQL
+* SQL also supports querying graphs
+
+### Property Graphs
+Each vertex/node in a *property graph* has:
+* Unique ID
+* String label describing the object that the node represents
+* Incoming edges
+* Outgoing edges
+* A collection of properties: key-value pairs
+
+(p86 - running example of graph data)
+
+Each edge has:
+* Unique ID
+* Vertex that the edge starts with (*tail vertex*)
+* Vertex that the edge ends with (*head vertex*)
+* String label describing what relationship that this edge represents
+* A collection of propertiesL key-value pairs
+
+Head/tail verticies indicate direction:
+* `A -> B`: `A` is the *tail* vertex, `B` is the *head* vertex
+
+A graph store can also be thought of in the relational model of two tables, one table for vertices and one table for edges
+
+Easy to add more features to a graph
+
+### Cypher Query Language
+[*Cypher*](https://neo4j.com/product/cypher-graph-query-language/?utm_source=GSearch&utm_medium=PaidSearch&utm_campaign=Evergreen&utm_content=AMS-Search-SEMBrand-Evergreen-None-SEM-SEM-NonABM&utm_term=neo4j%20query%20language&utm_adgroup=cypher-language&gad_source=1&gad_campaignid=20973570622&gbraid=0AAAAADk9OYpyQvZGfc2Lp9dAIy94EgfWY&gclid=EAIaIQobChMI7qfLv5LYmAMVLFxHAR07JgH8EAAYASAAEgLQk_D_BwE) is a query language for property graphs
+* Originally created for the Neo4j graph database, then developed to an open standard *openCypher*
+
+### Graph Queries in SQL
+(p90 example of searching in a graph in SQL)
+* Uses *recursive common table expressions* (CTEs) to enable a variable number of traversals in a query
+
+4 lines of Cypher vs. 31 lines of SQL to do the same search on the same graph data
+* The data model and query language of choice makes a huge difference in expressibility, understandability, simplicity
+
+### Triple Stores and SPARQL
+The *triple store model* is essentially the property graph model but described differently
+
+In a triple store, all information is represented by three parts: *subject*, *predicate*, and *object*
+* One set of these three parts is called a *triple*
+* Example of a triple: ("Jim", "likes", "bananas") -> "Jim" is the subject, "likes" is the predicate/verb, and "bananas" is the object
+
+The *subject* of a triple is like a vertex in a graph
+* The *object* can be either:
+    * The value in a key-value property of the subject
+        * Example: the triple ("Lucy", "birthyear", 1989), can be thought of as a vertex "Lucy" (subject) with property (predicate) `{ "birthyear": 1989 }`
+    * Another vertex in the graph
+        * The *predicate* becomes the edge, subject is the tail vertex, and the object is the head vertex
+            * `Subject` --- predicate ---> `Object`
+            * Ex) ("Lucy", "marriedTo", "Alain"), Lucy and Alain are both vertices, "marriedTo" is the predicate/edge between the two vertices
+* Can use the *Turtle* format (a subset of *Notation3* format) to represent graph data with Triples
+
+#### Resource Description Framework (RDF) data model
+RDF data model is a graph data model that represents graph data as triples (as the Turtle language above)
+* XML is another example encoding data in RDF
+
+#### The SPARQL query language
+*SPARQL* is a query language for triple stores, using the RDF data model
