@@ -188,3 +188,15 @@ RDF data model is a graph data model that represents graph data as triples (as t
 
 #### The SPARQL query language
 *SPARQL* is a query language for triple stores, using the RDF data model
+
+### Datalog: Recursive Relational Queries
+The *Datalog* query language was developed in the 1980s from academic research
+* Only niche databases support it but it is a very expressive language for relational data models
+    * Datomic, LogicBox, LinkedIn LIquid
+* It's main strength is its recurisve queries on graphs
+
+Datalog stores a table of *facts* (1 fact per table row)
+* Ex) We can have a table of facts called `location` with format `(ID, name, type)` with fact `location(2, "United States", "country")`
+* Datalog is a subset of Prolog
+    * Like Prolog, Datalog has a table of facts, and virutal tables of *rules* derived from those underlying facts
+    * Table of rules are like *virtual tables* in SQL - they are not actual tables stored in databases but can be queried
